@@ -120,8 +120,14 @@ mark{background:none;color:inherit;border-bottom:3px solid var(--ink);padding-bo
 .hooks{display:grid;gap:10px}
 .hook span{flex-direction:column;align-items:flex-start;padding:12px 15px;gap:2px}
 .hook q{quotes:none;font-size:18px;line-height:1.5}
-.s3 h2{margin:4px 0 10px;font-size:17px}
-/* 회사 소개말 */
+.s4 h2{margin:26px 0 10px;font-size:17px}
+/* 실제 브랜드 팀이 하는 일 */
+.real{margin-top:16px;padding:12px 0;border-block:1px solid var(--rule);font-size:16px;color:var(--soft)}.real b{color:var(--ink)}
+.picked{margin-top:22px}.picked h2{margin:0;font-size:17px}.picked .btn{padding-inline:0}
+.gap{margin-top:10px}.duo{display:grid;grid-template-columns:1fr 1fr}.duo>*{margin:0}
+#views{margin-top:16px}.sentence{margin-top:10px}.acts{margin-top:14px}
+.how{margin-top:32px;max-width:680px}.how dt{color:var(--ink);font-weight:700}
+/* 소개말 */
 .pitch{margin-top:10px;padding:16px 18px;background:#fff;border:2px solid var(--ink);border-radius:var(--r);font-size:18px}
 .role{margin-top:16px;font-size:19px}
 #mineprob .field:first-child{margin-top:18px}
@@ -129,7 +135,7 @@ mark{background:none;color:inherit;border-bottom:3px solid var(--ink);padding-bo
 .check{margin-top:24px;font-weight:700}
 
 /* 비교 */
-.s6>h1+p{margin-top:8px;color:var(--soft)}
+.s7>h1+p{margin-top:8px;color:var(--soft)}
 .ab{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;max-width:520px}
 .ab .btn{width:100%;margin-top:10px;padding-inline:6px}
 .n{text-align:center;font-weight:800;font-size:22px;margin-top:6px}
@@ -141,7 +147,7 @@ mark{background:none;color:inherit;border-bottom:3px solid var(--ink);padding-bo
 .slot img{display:block;width:100%;height:100%;animation:slide .5s var(--ease) both}
 @keyframes slide{from{transform:translateY(33%);opacity:.4}}
 dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:20px 0}dt{color:var(--soft)}dd{margin:0}
-.s7 #again{margin-top:20px;margin-left:-10px}
+.s8 #again{margin-top:20px;margin-left:-10px}
 .nojs{padding:20px}
 
 @media (hover:hover){.pick:hover span,.chip:hover,.tile:hover,.cell:hover{border-color:var(--ink)}.go:not(.wait):hover{background:#FF8674}.line:hover{background:#ECE8E0}}
@@ -150,9 +156,9 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:20px 0}dt{col
   main{padding-top:28px}
   .start{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center;padding-top:32px}.wall{--w:154px;margin-inline:0}.pullbox{max-width:520px}.syms{grid-template-columns:repeat(4,1fr)}.wide{width:auto;padding-inline:36px}
   .lead{grid-template-columns:200px 1fr;gap:44px}
-  .s1,.s2,.s3,.s4{display:grid;grid-template-columns:260px 1fr;column-gap:56px;align-content:start}
-  .s1>*,.s2>*,.s3>*,.s4>*{grid-column:2}
-  .lead{display:contents}.lead .frame{grid-column:1;grid-row:1/span 9;align-self:start;position:sticky;top:24px;border-radius:20px}.lead>div:last-child{grid-column:2}
+  .s1,.s2,.s3,.s4,.s5{display:grid;grid-template-columns:260px 1fr;column-gap:56px;align-content:start}
+  .s1>*,.s2>*,.s3>*,.s4>*,.s5>*{grid-column:2}
+  .lead{display:contents}.lead .frame{grid-column:1;grid-row:1/span 14;align-self:start;position:sticky;top:24px;border-radius:20px}.lead>div:last-child{grid-column:2}
   .two{grid-template-columns:300px 1fr;gap:56px;align-items:start}.show,.slot{width:300px;position:sticky;top:24px}.ad{grid-template-rows:auto 1fr}.ad .show{grid-column:1;grid-row:1/span 2}.ad .t,.ad .w{grid-column:2}
   .show .btn{font-size:17px;padding-inline:16px}
   .probs{grid-template-columns:1fr 1fr}.colors{gap:14px}.swatch b{aspect-ratio:1.5}

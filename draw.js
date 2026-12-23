@@ -112,10 +112,10 @@
       tag(c, 24, 24, made(s), fg, bg);
       if (isChar(s.sym)) symbol(c, s.sym, 58, 60, 244); else symbol(c, s.sym, 80, 84, 200, s.color ? fg : INK, bg, s.face);
     }
-    let y = face ? 318 : 72;
+    let y = face ? 316 : 72; const big = !face && !s.name;
     if (s.name) y += para(c, s.name, { x: 28, y: y, w: 304, size: 48, weight: 800, max: 2, h: 112, fill: fg }) + 8;
-    if (s.line) y += para(c, s.line, { x: 28, y: y, w: 304, size: face ? 24 : 42, weight: face ? 700 : 800, max: face ? 3 : 6, h: face ? 500 - y : 330, fill: fg }) + (face ? 8 : 20);
-    if (s.vow) para(c, s.vow, { x: 28, y: y, w: 304, size: face ? 19 : 26, weight: 500, max: 2, fill: fg });
+    if (s.slogan) y += para(c, s.slogan, { x: 28, y: y, w: 304, size: big ? 44 : 27, weight: big ? 800 : 700, max: big ? 4 : 2, h: big ? 240 : 76, fill: fg }) + (big ? 24 : 12);
+    if (s.line) para(c, s.line, { x: 28, y: y, w: 304, size: big ? (s.slogan ? 26 : 42) : 19, weight: big && !s.slogan ? 800 : 500, max: big ? 5 : 2, h: big ? 260 : Math.max(20, 566 - y), fill: fg });
     if (s.notes && s.notes.some(n => n != null)) bars(c, s.notes, 28, H - 30, fg);
     price(c, s, W - 24, H - 66, fg, bg, true);
   }
@@ -137,9 +137,27 @@
       const ch = isChar(s.sym);
       symbol(c, s.sym, ch ? 20 : 28, ch ? 96 : 120, ch ? 190 : 150, fg, bg, s.face);
       let y = 306; y += para(c, s.name, { x: 28, y: y, w: 304, size: 58, weight: 800, max: 2, h: 130, fill: fg }) + 8;
-      para(c, s.line, { x: 28, y: y, w: 304, size: 23, weight: 600, max: 3, fill: fg }); bars(c, s.notes, 28, 590, fg);
+      para(c, s.slogan || s.line, { x: 28, y: y, w: 304, size: 28, weight: 700, max: 3, fill: fg }); bars(c, s.notes, 28, 590, fg);
     }
     c.restore();
   }
-  window.Draw = { card, cut, on, contrast, symbol, sheet, isChar, W, H };
+  /* 브랜드 가이드 한 장: 전략 문장, 성격, 색, 소리, 손님이 만나는 곳 */
+  function guide(cv, s) {
+    const c = begin(cv, PAPER), bg = s.color, fg = on(bg), soft = '#55607A', ch = isChar(s.sym);
+    const label = (t, y, x) => { c.font = '700 14px ' + FONT; c.fillStyle = soft; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillText(t, x || 24, y); };
+    const mark = (x, y, z) => { if (ch) symbol(c, s.sym, x, y, z); else symbol(c, s.sym, x + z * 0.12, y + z * 0.12, z * 0.76, fg, bg, s.face); };
+    c.fillStyle = bg; c.fillRect(0, 0, W, 156); mark(222, 18, 124); tag(c, 24, 16, made(s), fg, bg);
+    const h = para(c, s.name, { x: 24, y: 50, w: 196, size: 36, weight: 800, max: 2, h: 60, fill: fg }); para(c, s.slogan, { x: 24, y: 54 + h, w: 196, size: 16, weight: 600, max: 2, fill: fg });
+    label('전략 문장', 184); para(c, s.place, { x: 24, y: 190, w: 312, size: 18, weight: 600, max: 5, h: 112, fill: INK });
+    label('성격과 말투', 324); para(c, s.trait + '. ' + s.rule + '.', { x: 24, y: 330, w: 312, size: 18, weight: 600, max: 2, fill: INK });
+    label('색', 396); c.fillStyle = bg; rr(c, 24, 406, 40, 40, 8); c.fill(); c.fillStyle = INK; c.font = '600 16px ' + FONT; c.textBaseline = 'middle'; c.fillText(s.colorName + ' ' + s.color, 74, 427);
+    label('소리', 396, 224); bars(c, s.notes, 224, 446, INK);
+    label('손님이 만나는 곳', 482);
+    /* 간판, 스티커, 프로필 */
+    c.fillStyle = INK; c.fillRect(40, 562, 5, 22); c.fillRect(121, 562, 5, 22); c.fillStyle = bg; rr(c, 24, 498, 118, 66, 8); c.fill(); mark(28, 506, 50); para(c, s.name, { x: 80, y: s.name.length > 4 ? 508 : 516, w: 58, size: s.name.length > 6 ? 13 : 22, weight: 800, max: 3, h: 48, fill: fg });
+    c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(196, 541, 43, 0, 7); c.fill(); c.strokeStyle = bg; c.lineWidth = 6; c.beginPath(); c.arc(196, 541, 40, 0, 7); c.stroke(); if (ch) symbol(c, s.sym, 164, 509, 64); else symbol(c, s.sym, 172, 517, 48, bg, '#FFFFFF', s.face);
+    c.fillStyle = bg; rr(c, 256, 501, 80, 80, 20); c.fill(); mark(264, 509, 64);
+    c.font = '600 13px ' + FONT; c.fillStyle = soft; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; [['간판', 83], ['포장 스티커', 196], ['앱 아이콘', 296]].forEach(t => c.fillText(t[0], t[1], 606)); c.textAlign = 'left';
+  }
+  window.Draw = { guide, card, cut, on, contrast, symbol, sheet, isChar, W, H };
 })();
