@@ -439,7 +439,7 @@
     begin() { painters = []; timers.forEach(clearTimeout); timers = []; theme(); }, sample() { if (!demo) { demo = S; S = sample(); } },
     detail(at) { S.max = LAST; S.at = at; save(); location.hash = 'make'; } };
   function route() {
-    const k = location.hash.slice(1); hush(); document.querySelectorAll('dialog').forEach(d => { d.close(); d.remove(); }); if (demo) { S = demo; demo = null; }
+    const k = location.hash.slice(1); hush(); document.querySelectorAll('dialog').forEach(d => { d.close(); if (d.id !== 'kept') d.remove(); }); if (demo) { S = demo; demo = null; }
     if (k === 'easy') return window.Easy.open(); if (k === 'map') return window.Ops.open();
     if (k === 'demo') { window.Kit.sample(); return window.Easy.done(); } if (k === 'done' && S.d) return window.Easy.done();
     if (k === 'make') return S.at < 0 ? go(0) : render(); S.at = -1; save(); start();
