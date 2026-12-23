@@ -54,7 +54,19 @@
     lens(c, f, l) { c.fillStyle = f; c.beginPath(); c.arc(42, 42, 34, 0, 7); c.fill(); c.strokeStyle = f; c.lineWidth = 13; c.lineCap = 'round'; c.beginPath(); c.moveTo(66, 66); c.lineTo(88, 88); c.stroke(); return [42, 42]; },
     ring(c, f, l) { c.strokeStyle = f; c.lineWidth = 12; c.beginPath(); c.arc(34, 50, 25, 0, 7); c.stroke(); c.beginPath(); c.arc(67, 50, 25, 0, 7); c.stroke(); return [31, 50, 0.6]; }
   };
+  /* 캐릭터 그림: 'c' + 번호. 시트는 처음 쓸 때 받고, 다 받으면 화면에 알린다 */
+  const sheets = [];
+  function sheet(i) {
+    if (!sheets[i]) { const m = sheets[i] = new Image(); m.onload = () => dispatchEvent(new Event('sheet')); m.src = 'img/c' + i + '.webp'; }
+    return sheets[i];
+  }
+  const isChar = id => /^c\d+$/.test(id || '');
   function symbol(c, id, x, y, size, f, l, face) {
+    if (isChar(id)) {
+      const n = +id.slice(1), m = sheet(Math.floor(n / 12)), k = n % 12, u = m.naturalWidth / 4;
+      if (m.complete && u) { c.imageSmoothingQuality = 'high'; c.drawImage(m, k % 4 * u, Math.floor(k / 4) * u, u, u, x, y, size, size); }
+      return;
+    }
     if (!SYM[id]) return;
     c.save(); c.translate(x, y); c.scale(size / 100, size / 100);
     const e = SYM[id](c, f, l), k = e[2] || 1;
@@ -71,6 +83,8 @@
     c.fillStyle = bg; rr(c, x, y, w, 26, 6); c.fill();
     c.fillStyle = fg; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(text, x + 9, y + 14); return w;
   }
+  /* 캐릭터는 AI로 미리 그려 둔 그림이라 그렇게 밝힌다 */
+  const made = s => isChar(s.sym) ? 'AI 그림 캐릭터' : '직접 만듦';
   /* 3초 소리를 여섯 막대로 */
   function bars(c, notes, x, y, fill) {
     notes.forEach((n, i) => {
@@ -93,8 +107,8 @@
     c.fillStyle = bg; c.fillRect(0, H * (1 - t), W, H * t);
     if (t < 1) return;
     if (s.sym) {
-      tag(c, 24, 24, '직접 만듦', fg, bg);
-      symbol(c, s.sym, 75, 108, 210, fg, bg, s.face);
+      tag(c, 24, 24, made(s), fg, bg);
+      if (isChar(s.sym)) symbol(c, s.sym, 50, 84, 260); else symbol(c, s.sym, 75, 108, 210, fg, bg, s.face);
     }
     let y = s.sym ? 372 : 96;
     if (s.name) y += para(c, s.name, { x: 28, y: y, w: 304, size: 46, weight: 800, max: 2, h: 104, fill: fg }) + 10;
@@ -106,19 +120,19 @@
   function cut(cv, s, n, p) {
     const bg = n === 2 ? PAPER : s.color, fg = n === 2 ? INK : on(s.color);
     const c = begin(cv, bg), e = p == null ? 1 : 1 - Math.pow(1 - Math.min(1, p), 3), dy = (1 - e) * 26;
-    const w = tag(c, 20, 20, '광고', fg, bg); tag(c, 28 + w, 20, '직접 만듦', fg, bg);
+    const w = tag(c, 20, 20, '광고', fg, bg); tag(c, 28 + w, 20, made(s), fg, bg);
     c.save(); c.globalAlpha = 0.25 + 0.75 * e; c.translate(0, dy);
     if (n === 1) para(c, s.hook, { x: 28, y: 170, w: 304, size: 42, weight: 800, max: 6, fill: fg });
     if (n === 2) {
-      symbol(c, s.sym, 80, 120, 200, s.color, contrast(s.color, '#FFFFFF') >= 2 ? '#FFFFFF' : INK, s.face);
+      symbol(c, s.sym, isChar(s.sym) ? 60 : 80, isChar(s.sym) ? 96 : 120, isChar(s.sym) ? 240 : 200, s.color, contrast(s.color, '#FFFFFF') >= 2 ? '#FFFFFF' : INK, s.face);
       para(c, s.what + ' 사람이 있어요.', { x: 28, y: 372, w: 304, size: 32, weight: 800, max: 4, fill: fg });
     }
     if (n === 3) {
-      symbol(c, s.sym, 28, 180, 120, fg, bg, s.face);
+      symbol(c, s.sym, isChar(s.sym) ? 20 : 28, isChar(s.sym) ? 146 : 180, isChar(s.sym) ? 160 : 120, fg, bg, s.face);
       para(c, s.name, { x: 28, y: 322, w: 304, size: 54, weight: 800, max: 2, fill: fg });
       bars(c, s.notes, 28, 520, fg);
     }
     c.restore();
   }
-  window.Draw = { card, cut, on, contrast, symbol, W, H };
+  window.Draw = { card, cut, on, contrast, symbol, sheet, isChar, W, H };
 })();
