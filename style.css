@@ -120,6 +120,11 @@ mark{background:none;color:inherit;border-bottom:3px solid var(--ink);padding-bo
 .hooks{display:grid;gap:10px}
 .hook span{flex-direction:column;align-items:flex-start;padding:12px 15px;gap:2px}
 .hook q{quotes:none;font-size:18px;line-height:1.5}
+.s3 h2{margin:4px 0 10px;font-size:17px}
+/* 회사 소개말 */
+.pitch{margin-top:10px;padding:16px 18px;background:#fff;border:2px solid var(--ink);border-radius:var(--r);font-size:18px}
+.role{margin-top:16px;font-size:19px}
+#mineprob .field:first-child{margin-top:18px}
 .t p{margin-top:8px;color:var(--soft)}
 .check{margin-top:24px;font-weight:700}
 
@@ -150,7 +155,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:20px 0}dt{col
   .lead{display:contents}.lead .frame{grid-column:1;grid-row:1/span 9;align-self:start;position:sticky;top:24px;border-radius:20px}.lead>div:last-child{grid-column:2}
   .two{grid-template-columns:300px 1fr;gap:56px;align-items:start}.show,.slot{width:300px;position:sticky;top:24px}.ad{grid-template-rows:auto 1fr}.ad .show{grid-column:1;grid-row:1/span 2}.ad .t,.ad .w{grid-column:2}
   .show .btn{font-size:17px;padding-inline:16px}
-  .colors{gap:14px}.swatch b{aspect-ratio:1.5}
+  .probs{grid-template-columns:1fr 1fr}.colors{gap:14px}.swatch b{aspect-ratio:1.5}
   .bar .go{flex:0 1 260px;margin-left:auto}
 }
 @media (max-width:350px){.lead{grid-template-columns:92px 1fr}.tile small,.swatch small{font-size:13px}main{padding-inline:14px}}

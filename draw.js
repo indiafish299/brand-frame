@@ -100,20 +100,24 @@
   }
 
   /* 카드: 고른 것만 차례로 나타난다. fill 0~1 은 색이 차오르는 정도 */
+  function price(c, s, x, y, bg, fg, right) {
+    if (!s.price) return; c.font = '800 21px ' + FONT; const w = c.measureText(s.price).width + 28, l = right ? x - w : x;
+    c.fillStyle = bg; rr(c, l, y, w, 40, 8); c.fill(); c.fillStyle = fg; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(s.price, l + 14, y + 21);
+  }
   function card(cv, s, fill) {
-    const c = begin(cv, '#FFFFFF');
-    if (!s.color) return;
-    const bg = s.color, fg = on(bg), t = fill == null ? 1 : fill;
+    const c = begin(cv, '#FFFFFF'), bg = s.color || '#FFFFFF', fg = on(bg), t = fill == null ? 1 : fill, face = !!s.sym;
     c.fillStyle = bg; c.fillRect(0, H * (1 - t), W, H * t);
     if (t < 1) return;
-    if (s.sym) {
+    if (face) {
       tag(c, 24, 24, made(s), fg, bg);
-      if (isChar(s.sym)) symbol(c, s.sym, 50, 84, 260); else symbol(c, s.sym, 75, 108, 210, fg, bg, s.face);
+      if (isChar(s.sym)) symbol(c, s.sym, 58, 60, 244); else symbol(c, s.sym, 80, 84, 200, s.color ? fg : INK, bg, s.face);
     }
-    let y = s.sym ? 372 : 96;
-    if (s.name) y += para(c, s.name, { x: 28, y: y, w: 304, size: 46, weight: 800, max: 2, h: 104, fill: fg }) + 10;
-    if (s.line) para(c, s.line, { x: 28, y: y, w: 304, size: s.sym ? 24 : 42, weight: s.sym ? 600 : 800, max: s.sym ? 4 : 7, h: 556 - y, fill: fg });
-    if (s.notes && s.notes.some(n => n != null)) bars(c, s.notes, 28, H - 32, fg);
+    let y = face ? 318 : 72;
+    if (s.name) y += para(c, s.name, { x: 28, y: y, w: 304, size: 48, weight: 800, max: 2, h: 112, fill: fg }) + 8;
+    if (s.line) y += para(c, s.line, { x: 28, y: y, w: 304, size: face ? 24 : 42, weight: face ? 700 : 800, max: face ? 3 : 6, h: face ? 500 - y : 330, fill: fg }) + (face ? 8 : 20);
+    if (s.vow) para(c, s.vow, { x: 28, y: y, w: 304, size: face ? 19 : 26, weight: 500, max: 2, fill: fg });
+    if (s.notes && s.notes.some(n => n != null)) bars(c, s.notes, 28, H - 30, fg);
+    price(c, s, W - 24, H - 66, fg, bg, true);
   }
 
   /* 광고 세 장면. p 는 그 장면 안에서 0~1 로 들어오는 정도 */
@@ -124,13 +128,16 @@
     c.save(); c.globalAlpha = 0.25 + 0.75 * e; c.translate(0, dy);
     if (n === 1) para(c, s.hook, { x: 28, y: 170, w: 304, size: 42, weight: 800, max: 6, fill: fg });
     if (n === 2) {
-      symbol(c, s.sym, isChar(s.sym) ? 60 : 80, isChar(s.sym) ? 96 : 120, isChar(s.sym) ? 240 : 200, s.color, contrast(s.color, '#FFFFFF') >= 2 ? '#FFFFFF' : INK, s.face);
-      para(c, s.what + ' 사람이 있어요.', { x: 28, y: 372, w: 304, size: 32, weight: 800, max: 4, fill: fg });
+      const ch = isChar(s.sym);
+      symbol(c, s.sym, ch ? 60 : 80, ch ? 66 : 90, ch ? 240 : 200, s.color, contrast(s.color, '#FFFFFF') >= 2 ? '#FFFFFF' : INK, s.face);
+      let y = 330; y += para(c, s.item, { x: 28, y: y, w: 304, size: 42, weight: 800, max: 3, h: 130, fill: fg }) + 10;
+      para(c, s.vow, { x: 28, y: y, w: 304, size: 25, weight: 600, max: 2, fill: fg }); price(c, s, 28, 556, s.color, on(s.color));
     }
     if (n === 3) {
-      symbol(c, s.sym, isChar(s.sym) ? 20 : 28, isChar(s.sym) ? 146 : 180, isChar(s.sym) ? 160 : 120, fg, bg, s.face);
-      para(c, s.name, { x: 28, y: 322, w: 304, size: 54, weight: 800, max: 2, fill: fg });
-      bars(c, s.notes, 28, 520, fg);
+      const ch = isChar(s.sym);
+      symbol(c, s.sym, ch ? 20 : 28, ch ? 96 : 120, ch ? 190 : 150, fg, bg, s.face);
+      let y = 306; y += para(c, s.name, { x: 28, y: y, w: 304, size: 58, weight: 800, max: 2, h: 130, fill: fg }) + 8;
+      para(c, s.line, { x: 28, y: y, w: 304, size: 23, weight: 600, max: 3, fill: fg }); bars(c, s.notes, 28, 590, fg);
     }
     c.restore();
   }
