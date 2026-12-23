@@ -6,39 +6,28 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#F6F3EE">
-<title>오늘부터 브랜드: 불편 하나가 브랜드가 되기까지</title>
-<meta name="description" content="손님 조사부터 전략, 이름과 얼굴, 광고, 브랜드 가이드까지 실제 브랜딩 순서로 내 브랜드를 만들어 보는 학생 체험입니다.">
+<meta name="theme-color" content="#0D1319">
+<title>오늘부터 브랜드: 빈 간판에 내 브랜드를 거는 30분</title>
+<meta name="description" content="조사, 전략, 디자인, 적용, 출시. 진짜 브랜드 팀의 순서로 내 브랜드를 만들고 가게에 불을 켜는 학생 체험입니다.">
 <meta property="og:title" content="오늘부터 브랜드">
-<meta property="og:description" content="불편 하나가 브랜드가 되기까지. 손님 조사, 전략, 이름과 얼굴, 15초 광고를 진짜 브랜드 팀의 순서로 해 봐요.">
+<meta property="og:description" content="내일 문을 여는 가게, 간판이 아직 비어 있어요. 조사부터 출시까지 내 브랜드를 만들어 불을 켜 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://indiafish299.github.io/brand-frame/">
-<meta property="og:image" content="https://indiafish299.github.io/brand-frame/img/og3.png">
+<meta property="og:image" content="https://indiafish299.github.io/brand-frame/img/og4.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261223i">
 </head>
 <body>
-<a class="skip" href="#panel">본문으로 가기</a>
-<header class="top">
-  <button type="button" class="brand" id="home">오늘부터 브랜드</button>
-  <ol class="progress" id="progress" aria-label="채운 칸" hidden></ol>
-</header>
-<main id="main">
-  <section id="panel" tabindex="-1"></section>
-</main>
-<nav class="bar" id="bar" aria-label="단계 옮기기" hidden>
-  <p class="need" id="need" role="status"></p>
-  <div class="bar-in">
-    <button type="button" class="btn quiet" id="prev">이전</button>
-    <button type="button" class="btn go" id="next">다음</button>
-  </div>
-</nav>
+<main id="app"></main>
+<dialog id="kept" aria-label="저장한 그림"></dialog>
 <noscript><p class="nojs">이 체험은 자바스크립트를 켜야 열려요.</p></noscript>
-<script src="chars.js" defer></script>
-<script src="data.js" defer></script>
-<script src="draw.js" defer></script>
-<script src="app.js" defer></script>
+<script src="chars.js?v=20261223i" defer></script>
+<script src="data.js?v=20261223i" defer></script>
+<script src="marks.js?v=20261223i" defer></script>
+<script src="draw.js?v=20261223i" defer></script>
+<script src="app.js?v=20261223i" defer></script>
 </body>
 </html>
